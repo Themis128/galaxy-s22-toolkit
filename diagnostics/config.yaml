@@ -13,6 +13,11 @@ device:
     port: 5555
     auto_connect: true  # Auto-reconnect on startup
     host: "100.84.31.85"  # Phone's Tailscale IP (galaxy-s22)
+    # rotation note (2026-12-05): wireless debugging ignores :5555 and uses
+    # rotating TLS ports — pair via `adb pair <ip>:<pairport> <code>` with the
+    # fresh dialog code (regenerates per dialog), connect to the adbd port in
+    # Wireless debugging. Scan for open ports when mDNS is unreachable (tailnet).
+    # Full flow: ~/.config/devin/skills/phone-ui-automation/SKILL.md
     preferred_serial: "RFCTA0AEKZP"  # USB serial wins when also attached
 
 # Health check thresholds
